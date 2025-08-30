@@ -1,0 +1,123 @@
+## **Sobre a Aplicação**
+
+A **App Transport** é uma plataforma Saas desenvolvida para otimizar a gestão e execução de serviços de mudanças e armazenamento. A aplicação facilita o acompanhamento em tempo real de veículos, a organização de agendas comerciais e operacionais, a gestão administrativa e de estoque, além de oferecer funcionalidades para interação direta com os clientes. O objetivo é centralizar e automatizar os processos essenciais, garantindo eficiência, transparência e controle.
+
+---
+
+## **Módulos e Funcionalidades**
+
+### **1. Painel de Tráfego**
+
+O **Painel de Tráfego** exibe, em tempo real, a localização das carrinhas que realizam os serviços.
+
+- **Funcionalidades:**
+    - Visualização no mapa das carrinhas.
+    - Indicação do status de cada serviço (Em andamento, Concluído, Atrasado).
+    - Utilização de dispositivos Arduino para rastreamento em tempo real.
+
+---
+
+### **2. Agenda Comercial**
+
+A **Agenda Comercial** é utilizada para organizar e planejar visitas comerciais.
+
+- **Funcionalidades:**
+    - Cadastro de visitas a clientes para levantamento de necessidades.
+    - Fechamento de visitas com geração de orçamento.
+    - Conversão automática da visita comercial para a **Agenda de Serviços** após aprovação do orçamento.
+
+---
+
+### **3. Agenda de Serviços**
+
+A **Agenda de Serviços** gerencia o planejamento e execução dos serviços contratados.
+
+- **Funcionalidades:**
+    - Cadastro de serviços de Mudança (Data, horário e responsável).
+    - Cadastro de Serviços de Transporte (Data, horário e responsável, ordem de carga).
+    - Integração com o módulo de **Gestão de Stock** para controle de movimentação de produtos durante os serviços.
+    - Atualização do status do serviço (Agendado, Em Execução, Concluído).
+
+---
+
+### **4. Armazenamento**
+
+O módulo de **Armazenamento** permite o controle de boxes de armazenamento e seus conteúdos.
+
+- **Funcionalidades:**
+    - Cadastro de boxes disponíveis.
+    - Atribuição de produtos armazenados por clientes.
+    - Controle de períodos de armazenamento e histórico de movimentação.
+    - Alerta o cliente 3 dias antes do fecho do armazenamento.
+    - Estender o periodo de amazenamento e pagar pela aplicação
+
+---
+
+### **5. Gestão Administrativa**
+
+A **Gestão Administrativa** centraliza o gerenciamento dos principais recursos do negócio.
+
+- **Funcionalidades:**
+    - **Clientes:** Cadastro e gerenciamento de informações.
+    - **Colaboradores:** Cadastro de funcionários , alocação em serviços, processamento de pagamento dos colaboradores.
+    - **Fornecedores:** Gerenciamento de parceiros e fornecedores.
+    
+    ### **5. Gestão de Recursos**
+    
+    - **Boxes de Armazenamento:** Controle e monitoramento dos espaços.
+    - **Veículos:** Registro, rastreamento de carrinhas, Disponibilidades (Histórico o estado da carrinha, ex: quando vai a oficina).
+        
+        ---
+        
+
+### **6. Gestão de Stock** *(Concluído)*
+
+O módulo de **Gestão de Stock** realiza o controle de produtos e materiais essenciais para os serviços.
+
+- **Funcionalidades:**
+    - **Cadastro de Produtos:** Registro de informações detalhadas (nome, descrição, quantidade, localização).
+    - **Histórico de Movimentação:**
+        - **Entradas:** Registro de novos produtos no estoque.
+        - **Saídas:** Associação de produtos ao uso nos serviços.
+    - **Integração com Serviços:** Movimentação de estoque vinculada automaticamente à execução dos serviços.
+    - **Geração de QR Code:** Código gerado para cada produto registrado, facilitando a rastreabilidade e identificação.
+    - **Relatórios de Estoque:** Monitoramento em tempo real do nível de estoque, alertando sobre baixos níveis e reposições.
+
+---
+
+### **7. Tesouraria** *(Em Planejamento)*
+
+O módulo de **Tesouraria** será responsável pela gestão financeira da empresa.
+
+- **Funcionalidades previstas:**
+    - Controle de contas a pagar e receber.
+    - Integração com métodos de pagamento.
+    - Relatórios financeiros e fluxo de caixa.
+
+---
+
+### **8. Configurações**
+
+O módulo de **Configurações** permite a personalização da aplicação.
+
+- **Funcionalidades:**
+    - Tipos de Produtos
+    - Tipos de Serviços
+    - Tipos de Colaboradores
+    - Métodos de Pagamento
+
+---
+
+### **9. Funcionalidades Adicionais**
+
+Além dos módulos principais, a aplicação inclui:
+
+- Cliente avaliar os serviços(com estrelas e um comentario)
+- Assistente virtual no Site
+- **Solicitação de Orçamento**
+    - Os clientes podem solicitar orçamentos diretamente pela plataforma.
+- **Aplicativo Mobile para Clientes:**
+    - Acesso ao status dos serviços e rastreamento das carrinhas.
+    - Upload de documentos relacionados aos serviços.
+- **Placas Arduino para Rastreamento:**
+    - Tecnologia utilizada para garantir a localização em tempo real dos veículos.

@@ -1,0 +1,178 @@
+Plano de Design para o Frontend
+
+Especificações Gerais
+Multilíngue: Todas as telas devem considerar espaço para textos em Português, Inglês e Espanhol (ex.: placeholders, botões ajustáveis).
+Temas: Designs em claro e escuro, com paleta de cores definida (ex.: claro com fundo branco e texto escuro; escuro com fundo cinza escuro e texto claro).
+Responsividade: Layouts em 3 versões: desktop (1440px), tablet (768px) e mobile (375px).
+Estilo: Moderno, limpo, com foco em usabilidade (ex.: fontes legíveis como Roboto ou Inter, ícones minimalistas).
+Entregáveis: Mockups em Figma (ou ferramenta similar) para cada tela, em claro/escuro e nos 3 tamanhos
+1. Configuração Base
+Objetivo: Estabelecer a infraestrutura técnica inicial e as ferramentas necessárias para o desenvolvimento.
+Tecnologias:
+Frontend: ReactJS (com TypeScript), React - Ant Design, Material-UI ou TailwindCSS para UI, React Router para navegação.
+Autenticação: JWT (JSON Web Tokens) para autenticação e autorização.
+Outros: WebSocket para atualizações em tempo real, Mapbox ou Google Maps para mapas, (integração com Arduino via API).
+Tarefas:
+Configuração do ambiente de desenvolvimento (ESLint, Prettier, git hooks)
+Setup de CI/CD com GitHub Actions para deploy automático.
+Implementação de autenticação básica (login, logout, roles de acesso)
+Políticas de Acesso e Segurança:
+Roles: Admin (acesso total), Colaborador (acesso restrito a serviços e agendas), Cliente (acesso a orçamentos e status), etc.
+Autenticação baseada em JWT com refresh tokens.
+
+1. Portal Público
+1.1. Landing Page ("/")
+Objetivo: Apresentar a App Transport e incentivar o cadastro.
+ Elementos:
+Header: Logo à esquerda, dropdown de idioma (PT, EN, ES) e toggle claro/escuro à direita, botão "Criar Conta".
+ Hero Section: Título (ex.: "Gerencie suas mudanças com facilidade"), subtítulo, botão "Conheça os Planos", imagem ilustrativa (ex.: carrinha ou mapa).
+ Seção de Módulos: 6 cards (Painel de Tráfego, Agenda Comercial, Agenda de Serviços, Armazenamento, Gestão Administrativa, Gestão de Stock) com ícone, título e descrição curta.
+ Footer: Links fictícios (ex.: "Sobre", "Contato"), texto de copyright.
+Interações: Hover nos cards e botões com leve animação (ex.: sombra ou cor).
+Cores: Primária (ex.: azul), secundária (ex.: cinza), contraste para claro/escuro.
+
+1.2. Planos e Preços ("/plans")
+Objetivo: Exibir os planos e permitir seleção.
+Elementos:
+Header: Igual à Landing Page.
+ Seção de Planos: 3 cards lado a lado (desktop) ou empilhados (mobile):
+
+
+Básico (€ /mês): Lista de módulos (Painel de Tráfego, Agenda Comercial, Gestão de Stock), botão "Selecionar".
+Profissional (€ /mês): Básico + Agenda de Serviços, Armazenamento, botão "Selecionar".
+Empresarial (€ /mês): Todos os módulos, botão "Selecionar".
+ Footer: Igual à Landing Page.
+
+
+Interações: Botão "Selecionar" muda de cor ao clicar; hover nos cards.
+Cores: Destaque no plano recomendado (ex.: borda ou fundo diferente).
+
+1.3. Signup ("/signup")
+Objetivo: Cadastro inicial do cliente.
+Elementos:
+Header: Apenas logo e toggle claro/escuro (sem dropdown aqui).
+Formulário: Campos para e-mail, senha, nome da empresa; botão "Criar Conta".
+Texto Auxiliar: Link "Já tem conta? Faça login" (fictício).
+Footer: Minimalista, apenas copyright.
+Interações: Campos com foco destacado, botão com animação ao clicar.
+Cores: Fundo neutro, botão chamativo.
+
+1.4. Confirmação de Plano ("/confirm-plan")
+
+Objetivo: Confirmar o plano selecionado e simular pagamento.
+Elementos:
+Header: Igual ao Signup.
+Resumo do Plano: Nome do plano, preço, lista de módulos inclusos.
+Botão: "Confirmar Pagamento".
+Footer: Igual ao Signup.
+Interações: Botão com loading state ao clicar (simulação).
+Cores: Foco no botão de confirmação.
+
+
+
+
+
+
+
+
+2. Painel de Administração
+2.1. Dashboard Inicial ("/dashboard")
+Objetivo: Visão geral do sistema.
+Elementos:
+Sidebar: Menu vertical com ícones e títulos traduzidos (ex.: Tráfego, Agendas), condicional ao plano.
+Header: Dropdown de idioma, toggle claro/escuro, nome do usuário, botão "Logout".
+Conteúdo: 4 widgets (ex.: "Serviços Agendados", "Carrinhas Ativas", "Boxes Ocupados", "Receita"), com números fictícios e ícones.
+Interações: Hover no menu da sidebar, widgets com borda suave.
+Cores: Fundo do painel diferente do portal (ex.: cinza claro/escuro).
+
+2.2. Painel de Tráfego ("/traffic")
+Objetivo: Exibir o rastreamento das carrinhas.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Mapa: Área principal com mapa interativo (mockup com marcadores fictícios).
+Lista Lateral: Tabela com carrinhas (nome, status: Em andamento, Concluído, Atrasado), ajustável em mobile.
+
+
+Interações: Zoom no mapa, hover na tabela.
+Cores: Marcadores no mapa com cores distintas por status.
+
+
+2.3. Agenda Comercial ("/commercial-schedule")
+Objetivo: Gerenciar visitas comerciais.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Calendário: Visão mensal com eventos fictícios (ex.: visitas marcadas).
+Botão: "Nova Visita" (abre modal) e "Gerar Orçamento".
+Modal: Formulário simples (data, cliente, notas).
+Interações: Eventos clicáveis no calendário, modal com animação.
+Cores: Eventos com cores suaves.
+
+2.4. Agenda de Serviços ("/service-schedule")
+Objetivo: Gerenciar serviços contratados.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Calendário: Visão semanal com serviços (Mudança/Transporte).
+Botão: "Novo Serviço" (abre modal).
+Modal: Formulário (data, tipo, responsável, status).
+Interações: Alteração de status via modal.
+Cores: Diferentes tons para Mudança e Transporte.
+
+2.5. Armazenamento ("/storage")
+Objetivo: Controlar boxes de armazenamento.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Tabela: Lista de boxes (número, cliente, status, data de expiração).
+Botões: "Adicionar Box", "Estender Período" (por linha).
+Alerta: Banner para expiração próxima.
+Interações: Hover na tabela, clique nos botões.
+Cores: Alerta em amarelo/vermelho.
+
+
+2.6. Gestão Administrativa
+Subtelas: Clientes ("/clients"), Colaboradores ("/employees"), Fornecedores ("/suppliers"), Veículos ("/vehicles").
+Elementos (para cada):
+Sidebar e Header: Igual ao Dashboard.
+Tabela: Lista com colunas relevantes (ex.: nome, contato para Clientes).
+Botão: "Adicionar Novo" (abre modal).
+Modal: Formulário específico por tipo.
+Interações: Filtros simples na tabela, modal animado.
+Cores: Consistência entre subtelas.
+
+
+
+2.7. Gestão de Stock ("/stock")
+Objetivo: Controlar produtos.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Tabela: Lista de produtos (nome, quantidade, QR code fictício).
+Botão: "Adicionar Produto".
+Seção Histórico: Lista de movimentações abaixo da tabela.
+Interações: QR code clicável (zoom fictício).
+Cores: Fundo neutro, QR em destaque.
+
+
+
+2.8. Tesouraria ("/treasury")
+Objetivo: Visão financeira.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Tabela: Contas a pagar/receber (descrição, valor, data).
+Gráfico: Fluxo de caixa fictício (linha ou barras).
+Interações: Hover no gráfico para tooltips.
+Cores: Verde para receitas, vermelho para despesas.
+
+2.9. Configurações ("/settings")
+Objetivo: Personalizar o sistema.
+Elementos:
+Sidebar e Header: Igual ao Dashboard.
+Formulários: Seções para tipos de produtos, serviços, colaboradores (campos de texto).
+Botão: "Salvar".
+Interações: Feedback visual ao salvar.
+Cores: Simples, com foco nos campos.
+
+2.10. Funcionalidades Adicionais
+Avaliação de Serviços ("/reviews"):
+Tabela de serviços concluídos, botão "Avaliar" (modal com estrelas e texto).
+Solicitação de Orçamento ("/budget-request"):
+Formulário simples (nome, descrição, botão "Enviar").
+
